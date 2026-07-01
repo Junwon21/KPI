@@ -74,21 +74,21 @@ th:last-child{border-radius:0 6px 0 0}
 <div class="wrap">
 <aside id="nav">
   <div class="al">프로세스</div>
-  <button class="ni on" onclick="sp(this,"all")"><span class="pip" style="background:#555b66"></span>전체 보기<span class="nc">8개</span></button>
+  <button class="ni on" onclick="sp(this,'all')"><span class="pip" style="background:#555b66"></span>전체 보기<span class="nc">8개</span></button>
   <div class="dv"></div>
-  <button class="ni" onclick="sp(this,"기획")"><span class="pip" style="background:var(--기획)"></span>기획<span class="nc">결과2</span></button>
-  <button class="ni" onclick="sp(this,"개발")"><span class="pip" style="background:var(--개발)"></span>개발<span class="nc">결과1</span></button>
-  <button class="ni" onclick="sp(this,"품질")"><span class="pip" style="background:var(--품질)"></span>품질<span class="nc">결과2</span></button>
-  <button class="ni" onclick="sp(this,"구매")"><span class="pip" style="background:var(--구매)"></span>구매<span class="nc">결과2</span></button>
-  <button class="ni" onclick="sp(this,"제조")"><span class="pip" style="background:var(--제조)"></span>제조<span class="nc">결과1</span></button>
-  <button class="ni" onclick="sp(this,"마케팅")"><span class="pip" style="background:var(--마케팅)"></span>마케팅<span class="nc">결과2</span></button>
-  <button class="ni" onclick="sp(this,"SCM")"><span class="pip" style="background:var(--SCM)"></span>SCM (물류/공급)<span class="nc">결과2</span></button>
-  <button class="ni" onclick="sp(this,"영업")"><span class="pip" style="background:var(--영업)"></span>영업<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,'기획')"><span class="pip" style="background:var(--기획)"></span>기획<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,'개발')"><span class="pip" style="background:var(--개발)"></span>개발<span class="nc">결과1</span></button>
+  <button class="ni" onclick="sp(this,'품질')"><span class="pip" style="background:var(--품질)"></span>품질<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,'구매')"><span class="pip" style="background:var(--구매)"></span>구매<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,'제조')"><span class="pip" style="background:var(--제조)"></span>제조<span class="nc">결과1</span></button>
+  <button class="ni" onclick="sp(this,'마케팅')"><span class="pip" style="background:var(--마케팅)"></span>마케팅<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,'SCM')"><span class="pip" style="background:var(--SCM)"></span>SCM (물류/공급)<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,'영업')"><span class="pip" style="background:var(--영업)"></span>영업<span class="nc">결과2</span></button>
   <div class="dv"></div>
   <div class="al">유형</div>
-  <button class="ni" onclick="st2(this,"결과")"><span class="pip" style="background:#60a5fa"></span>결과 지표</button>
-  <button class="ni" onclick="st2(this,"과정")"><span class="pip" style="background:#4ade80"></span>과정 지표</button>
-  <button class="ni" onclick="st2(this,"all")"><span class="pip" style="background:#555b66"></span>전체 유형</button>
+  <button class="ni" onclick="st2(this,'결과')"><span class="pip" style="background:#60a5fa"></span>결과 지표</button>
+  <button class="ni" onclick="st2(this,'과정')"><span class="pip" style="background:#4ade80"></span>과정 지표</button>
+  <button class="ni" onclick="st2(this,'all')"><span class="pip" style="background:#555b66"></span>전체 유형</button>
 </aside>
 <main>
   <div class="pt">8대 프로세스 KPI (案)</div>
@@ -105,9 +105,9 @@ th:last-child{border-radius:0 6px 0 0}
       <input type="text" placeholder="KPI명, 선정이유, 과정지표 검색…" oninput="dq(this.value)">
     </div>
     <div class="tt">
-      <button class="tab on" onclick="st(this,"all")">전체</button>
-      <button class="tab" onclick="st(this,"결과")">결과</button>
-      <button class="tab" onclick="st(this,"과정")">과정</button>
+      <button class="tab on" onclick="st(this,'all')">전체</button>
+      <button class="tab" onclick="st(this,'결과')">결과</button>
+      <button class="tab" onclick="st(this,'과정')">과정</button>
     </div>
   </div>
   <div class="ps-sec" id="sec-기획" data-proc="기획">

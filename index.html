@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8대 프로세스 KPI</title>
+<style>
+:root{--bg:#0f1117;--sf:#16191f;--sf2:#1c2028;--bd:#252930;--bd2:#2e333c;--t1:#e8ecf0;--t2:#8b909a;--t3:#555b66;--기획:#60a5fa;--개발:#4ade80;--품질:#f87171;--구매:#fb923c;--제조:#c084fc;--마케팅:#38bdf8;--SCM:#fbbf24;--영업:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t1);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:13px;line-height:1.6}
+header{position:sticky;top:0;z-index:200;height:48px;background:rgba(15,17,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 20px;gap:16px}
+.logo{font-size:14px;font-weight:700;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.chip{background:linear-gradient(135deg,#1d3461,#1a4d8f);border:1px solid #2563eb44;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:700;color:#60a5fa}
+.nr{margin-left:auto;display:flex;align-items:center;gap:10px}
+.dg{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.nd{color:var(--t3);font-size:11px}
+.wrap{display:flex}
+aside{width:200px;flex-shrink:0;background:var(--sf);border-right:1px solid var(--bd);position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;padding:12px 8px}
+.al{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--t3);text-transform:uppercase;padding:4px 8px 6px}
+.ni{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;color:var(--t2);font-size:12px;font-weight:500;transition:all .15s;user-select:none;border:none;background:none;width:100%;text-align:left}
+.ni:hover{background:var(--bd);color:var(--t1)}
+.ni.on{background:var(--sf2);color:var(--t1)}
+.pip{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.nc{margin-left:auto;font-size:10px;color:var(--t3)}
+.dv{height:1px;background:var(--bd);margin:8px 4px}
+main{flex:1;padding:28px 24px;min-width:0}
+.pt{font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+.ps-sub{color:var(--t2);font-size:12px;margin-bottom:24px}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px 16px}
+.sl{font-size:11px;color:var(--t2);margin-bottom:6px}
+.sv{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1}
+.sn{font-size:10px;color:var(--t3);margin-top:4px}
+.qr{display:flex;gap:8px;margin-bottom:20px;align-items:center}
+.qb{flex:1;position:relative}
+.qb input{width:100%;padding:7px 12px 7px 32px;background:var(--sf);border:1px solid var(--bd2);border-radius:7px;color:var(--t1);font-size:12px;outline:none;transition:border .2s}
+.qb input:focus{border-color:#3b82f6}
+.qi{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t3)}
+.tt{display:flex;gap:4px}
+.tab{padding:5px 12px;border-radius:6px;border:1px solid var(--bd2);background:transparent;color:var(--t2);font-size:11px;font-weight:600;cursor:pointer;transition:all .15s}
+.tab:hover{color:var(--t1)}
+.tab.on{background:var(--sf2);border-color:#3b82f644;color:#60a5fa}
+.ps-sec{margin-bottom:36px}
+.ps-sec.hidden{display:none}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+.pi{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.pn{font-size:15px;font-weight:700}
+.pr{font-size:11px;color:var(--t2);margin-top:1px}
+.pb{margin-left:auto;font-size:10px;background:var(--sf2);border:1px solid var(--bd2);padding:2px 8px;border-radius:4px;color:var(--t3);white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;font-weight:700;letter-spacing:.6px;color:var(--t3);text-transform:uppercase;padding:6px 12px;text-align:left;border-bottom:1px solid var(--bd);background:var(--sf2);white-space:nowrap}
+th:first-child{border-radius:6px 0 0 0}
+th:last-child{border-radius:0 6px 0 0}
+.kr{border-bottom:1px solid var(--bd);transition:background .1s}
+.kr:hover{background:var(--sf2)}
+.kr.hidden{display:none}
+.kr td{padding:10px 12px;vertical-align:top}
+.tb{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;letter-spacing:.3px}
+.tr2{background:#1e3a5f;color:#60a5fa;border:1px solid #2563eb33}
+.kn{font-size:13px;font-weight:600;line-height:1.4}
+.ks{font-size:10px;color:var(--t3);font-weight:400;margin-top:2px}
+.krs{font-size:11px;color:var(--t2);line-height:1.55;max-width:300px}
+.kp{font-size:11px;color:var(--t2);line-height:1.7}
+.pill{display:inline-block;background:var(--sf2);border:1px solid var(--bd2);padding:2px 8px;border-radius:10px;margin:2px 3px 2px 0;font-size:10px;color:var(--t2);white-space:nowrap}
+@media(max-width:860px){aside{display:none}.sr{grid-template-columns:repeat(2,1fr)}.krs{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span class="chip">MX</span>8대 프로세스 KPI 대시보드</div>
+  <div class="nr"><span class="nd" id="de"></span><span class="dg"></span></div>
+</header>
+<div class="wrap">
+<aside id="nav">
+  <div class="al">프로세스</div>
+  <button class="ni on" onclick="sp(this,"all")"><span class="pip" style="background:#555b66"></span>전체 보기<span class="nc">8개</span></button>
+  <div class="dv"></div>
+  <button class="ni" onclick="sp(this,"기획")"><span class="pip" style="background:var(--기획)"></span>기획<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,"개발")"><span class="pip" style="background:var(--개발)"></span>개발<span class="nc">결과1</span></button>
+  <button class="ni" onclick="sp(this,"품질")"><span class="pip" style="background:var(--품질)"></span>품질<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,"구매")"><span class="pip" style="background:var(--구매)"></span>구매<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,"제조")"><span class="pip" style="background:var(--제조)"></span>제조<span class="nc">결과1</span></button>
+  <button class="ni" onclick="sp(this,"마케팅")"><span class="pip" style="background:var(--마케팅)"></span>마케팅<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,"SCM")"><span class="pip" style="background:var(--SCM)"></span>SCM (물류/공급)<span class="nc">결과2</span></button>
+  <button class="ni" onclick="sp(this,"영업")"><span class="pip" style="background:var(--영업)"></span>영업<span class="nc">결과2</span></button>
+  <div class="dv"></div>
+  <div class="al">유형</div>
+  <button class="ni" onclick="st2(this,"결과")"><span class="pip" style="background:#60a5fa"></span>결과 지표</button>
+  <button class="ni" onclick="st2(this,"과정")"><span class="pip" style="background:#4ade80"></span>과정 지표</button>
+  <button class="ni" onclick="st2(this,"all")"><span class="pip" style="background:#555b66"></span>전체 유형</button>
+</aside>
+<main>
+  <div class="pt">8대 프로세스 KPI (案)</div>
+  <div class="ps-sub">각 프로세스별 결과지표 · 선정이유 · 과정지표 — 8대 KPI 시트 원본 기준</div>
+  <div class="sr">
+    <div class="sc"><div class="sl">대상 프로세스</div><div class="sv" style="color:#60a5fa">8</div><div class="sn">기획·개발·품질·구매·제조·마케팅·SCM·영업</div></div>
+    <div class="sc"><div class="sl">결과 지표 합계</div><div class="sv" style="color:#34d399">12</div><div class="sn">월간 CEO 리뷰 중심</div></div>
+    <div class="sc"><div class="sl">과정 지표 합계</div><div class="sv" style="color:#fbbf24">20</div><div class="sn">주간 War-room 선행 관리</div></div>
+    <div class="sc"><div class="sl">총 KPI 항목</div><div class="sv" style="color:#c084fc">32</div><div class="sn">결과 + 과정 전체</div></div>
+  </div>
+  <div class="qr">
+    <div class="qb">
+      <svg class="qi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="KPI명, 선정이유, 과정지표 검색…" oninput="dq(this.value)">
+    </div>
+    <div class="tt">
+      <button class="tab on" onclick="st(this,"all")">전체</button>
+      <button class="tab" onclick="st(this,"결과")">결과</button>
+      <button class="tab" onclick="st(this,"과정")">과정</button>
+    </div>
+  </div>
+  <div class="ps-sec" id="sec-기획" data-proc="기획">
+    <div class="ph">
+      <div class="pi" style="background:#1e3a5f33">🎯</div>
+      <div><div class="pn" style="color:var(--기획)">기획</div><div class="pr">무엇을 소구할 것이며, 소구는 잘 되었는가? — 계획·설계 조직</div></div>
+      <div class="pb">결과지표 2개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">신모델 플래그십 N/N-1 비율</td>
+        <td class="krs">신모델의 CXP를 고객이 Buying하였는지 여부</td>
+        <td class="kp">—</td>
+      </tr>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">Premium Mix율 변화</td>
+        <td class="krs">고부가가치 중심의 판매 구조 개선 성과를 측정하는 핵심 지표<br>·수익성 확보를 위한 프리미엄 라인업 비중 유지 여부 확인</td>
+        <td class="kp"><span class="pill">전작比 플래그십內 상위 모델 이동 비율 (프리미엄 믹스 개선 기여도)</span><span class="pill">전작比 A시리즈 → 플래그십 이동 비율 (업셀링 성과)</span></td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <div class="ps-sec" id="sec-개발" data-proc="개발">
+    <div class="ph">
+      <div class="pi" style="background:#14291a33">⚙️</div>
+      <div><div class="pn" style="color:var(--개발)">개발</div><div class="pr">적시 출시 · 개발 프로세스 안정성 확보</div></div>
+      <div class="pb">결과지표 1개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">DIA~SRA 계획 준수율<div class="ks">PLM</div></td>
+        <td class="krs">신제품의 적시 출시를 위한 개발 프로세스의 안정성을 판단하는 지표<br>·개발 일정 준수는 사업 기회 손실을 방지하는 첫 단추</td>
+        <td class="kp"><span class="pill">各 일정별 지연일수 (PLM) — 개발 지연 리스크 사전감지</span></td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <div class="ps-sec" id="sec-품질" data-proc="품질">
+    <div class="ph">
+      <div class="pi" style="background:#3f141433">🔍</div>
+      <div><div class="pn" style="color:var(--품질)">품질</div><div class="pr">품질 실패의 재무적 영향 · 시장 대응력 관리</div></div>
+      <div class="pb">결과지표 2개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">실패비용<div class="ks">QINGS</div></td>
+        <td class="krs">품질 실패가 경영 성과에 미치는 재무적 영향을 가장 직접적으로 보여주는 결과 지표<br>·품질 지표 → 품질 비용으로 귀결</td>
+        <td class="kp"><span class="pill">신모델 초기 무상 누적 서비스율 (QINGS) — 초기 품질 안정성 파악</span><span class="pill">사용기간 총 서비스율 TSR (QINGS) — 제품 장기 내구성</span><span class="pill">연간 서비스율 ASR (QINGS) — 전년비 모델간 품질 변화 추이</span></td>
+      </tr>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">PL 대응<div class="ks">FCCM</div></td>
+        <td class="krs">PL사고 발생건 실시간 집계 (시장대응)</td>
+        <td class="kp">—</td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <div class="ps-sec" id="sec-구매" data-proc="구매">
+    <div class="ph">
+      <div class="pi" style="background:#3d200a33">🛒</div>
+      <div><div class="pn" style="color:var(--구매)">구매</div><div class="pr">제조원가 경쟁력 확보 · 재고 건전성 관리</div></div>
+      <div class="pb">결과지표 2개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">원가절감 달성률<div class="ks">NERP</div></td>
+        <td class="krs">제조원가 경쟁력 확보라는 구매의 핵심 역할을 가장 명확하게 측정</td>
+        <td class="kp"><span class="pill">주요 자재 분기별 인하율 (%) (NERP) — 원가절감 진척관리</span></td>
+      </tr>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">부진재고율</td>
+        <td class="krs">판매량과 연동된 재고 건전성 관리 책임</td>
+        <td class="kp">—</td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <div class="ps-sec" id="sec-제조" data-proc="제조">
+    <div class="ph">
+      <div class="pi" style="background:#2a1a3e33">🏭</div>
+      <div><div class="pn" style="color:var(--제조)">제조</div><div class="pr">생산 효율성 · 원가 통제 능력의 종합 평가</div></div>
+      <div class="pb">결과지표 1개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">대당 제조가공비<div class="ks">MES</div></td>
+        <td class="krs">제조 부문의 생산 효율성과 원가 통제 능력을 종합적으로 평가하는 지표<br>·제조 효율/공정관리/인력 관리 결과 → 대당 제조 가공비용으로 귀결</td>
+        <td class="kp"><span class="pill">인당 생산대수 (MES) — 인력 효율성</span><span class="pill">총 공정 불량률 (MES) — 불량 → 원가↑</span><span class="pill">생산법인別 제조인력(직접/간접) — 인력 운영 효율화</span></td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <div class="ps-sec" id="sec-마케팅" data-proc="마케팅">
+    <div class="ph">
+      <div class="pi" style="background:#0c2a3a33">📣</div>
+      <div><div class="pn" style="color:var(--마케팅)">마케팅</div><div class="pr">브랜드 영향력 · 마케팅 투자 효율성 측정</div></div>
+      <div class="pb">결과지표 2개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">인지도<div class="ks">CMI Monthly Tracker</div></td>
+        <td class="krs">여러 마케팅/홍보의 최종 결과물, 브랜드 영향력 측정 지표</td>
+        <td class="kp"><span class="pill">당사 소셜 채널 팔로워수 (Youtube/Instagram) — 충성 고객 규모 파악</span><span class="pill">고객반응 수 Posting View比 (MAP) — 당사 컨텐츠 매력도</span><span class="pill">플래그십 소셜버즈 (Social Buzz Dashboard) — 시장 관심도/화제성</span></td>
+      </tr>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">마케팅 투자 1$당 매출 (지역/법인別)</td>
+        <td class="krs">마케팅 투자 대비 성과 및 효율성을 측정</td>
+        <td class="kp"><span class="pill">PTO (Brand Preference Index)</span><span class="pill">제품 인지後 구매 전환율</span></td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <div class="ps-sec" id="sec-SCM" data-proc="SCM">
+    <div class="ph">
+      <div class="pi" style="background:#3d2e0a33">🚚</div>
+      <div><div class="pn" style="color:var(--SCM)">SCM</div><div class="pr">수요·공급 균형 — 판매 기회 손실·재고 비용 최소화</div></div>
+      <div class="pb">결과지표 2개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">유통재고 WOS (Flagship/A시리즈)<div class="ks">GSCM</div></td>
+        <td class="krs">SCM 지표의 최종 결과물<br>·수요와 공급의 균형을 통해 판매 기회 손실/재고 비용을 최소화했는지 판단하는 SCM 운영의 핵심 결과 지표</td>
+        <td class="kp"><span class="pill">Sell-out Fcst 정확도/달성률 (1~8주전 Fcst比) (GSCM) — 수요 예측 정확성</span><span class="pill">SISO (%) (S/in, S/out비율) — 유통재고 선행지표</span></td>
+      </tr>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">물류비율 (%)<div class="ks">BI/NERP</div></td>
+        <td class="krs">공급 비용 효율성을 종합적으로 측정하는 핵심 지표</td>
+        <td class="kp"><span class="pill">대당 물류비 — 물류비 효율성</span></td>
+      </tr>
+    </tbody></table>
+  </div>
+
+  <div class="ps-sec" id="sec-영업" data-proc="영업">
+    <div class="ph">
+      <div class="pi" style="background:#0f2b1e33">📊</div>
+      <div><div class="pn" style="color:var(--영업)">영업</div><div class="pr">제품을 어떻게, 어디서, 얼마만큼 · 얼마나 건강하게 팔 것인가</div></div>
+      <div class="pb">결과지표 2개</div>
+    </div>
+    <table><thead><tr>
+      <th style="width:64px">유형</th>
+      <th style="min-width:170px">지표명</th>
+      <th style="min-width:220px">선정이유</th>
+      <th>과정지표</th>
+    </tr></thead><tbody>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">시장 점유율 (프리미엄/Mass/Eco)<div class="ks">ASAP</div></td>
+        <td class="krs">영업 활동의 성과(판매량·매출)와 경쟁사 대비 성과는 결국 시장점유율(M/S)로 확인<br>·제품을 어떻게 어디서 얼마만큼 팔것인가</td>
+        <td class="kp"><span class="pill">제품군별 매출 목표 달성율 (BI/NERP)</span><span class="pill">재구매율/이탈률/유입률 — 고객 기반 건전성</span><span class="pill">Eco Attach Rate — 삼성 제품 환경 조성</span></td>
+      </tr>
+      <tr class="kr" data-type="결과">
+        <td><span class="tb tr2">결과</span></td>
+        <td class="kn">TIM (%)<div class="ks">BI/NERP</div></td>
+        <td class="krs">판매량 外 판가 관리 지표<br>·단순 매출이 아닌, '얼마나 건강하게 판매했는가'를 판단</td>
+        <td class="kp"><span class="pill">채널 재고 건전성 (WOS, S/I, S/O) (GSCM) — TIM 건전성 사전지표</span><span class="pill">S/D (%) (BI/NERP) — TIM 주요 구성요소</span><span class="pill">마케팅비 (%) (BI/NERP) — TIM 주요 구성요소</span></td>
+      </tr>
+    </tbody></table>
+  </div>
+
+</main></div>
+<script>
+  document.getElementById("de").textContent=new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric"});
+  let ap="all",at="all",q="";
+  function apply(){
+    document.querySelectorAll(".ps-sec").forEach(s=>{
+      if(ap!=="all"&&ap!==s.dataset.proc){s.classList.add("hidden");return;}
+      let any=false;
+      s.querySelectorAll(".kr").forEach(r=>{
+        const ok=(at==="all"||r.dataset.type===at)&&(!q||r.textContent.toLowerCase().includes(q.toLowerCase()));
+        r.classList.toggle("hidden",!ok);if(ok)any=true;
+      });
+      s.classList.toggle("hidden",!any);
+    });
+  }
+  function sp(el,proc){ap=proc;document.querySelectorAll("#nav .ni").forEach(n=>n.classList.remove("on"));el.classList.add("on");apply();if(proc!=="all"){const t=document.getElementById("sec-"+proc);if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}else window.scrollTo({top:0,behavior:"smooth"});}
+  function st(el,type){at=type;document.querySelectorAll(".tab").forEach(t=>t.classList.remove("on"));el.classList.add("on");apply();}
+  function st2(el,type){at=type;apply();}
+  function dq(v){q=v.trim();apply();}
+</script>
+</body>
+</html>
